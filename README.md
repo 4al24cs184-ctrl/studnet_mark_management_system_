@@ -1,1 +1,1 @@
-# studnet_mark_management_system_
+# student_mark_management_system_
