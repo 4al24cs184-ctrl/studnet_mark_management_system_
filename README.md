@@ -36,3 +36,26 @@ JDBC URL: `jdbc:h2:mem:marksdb` | Username: `sa` | Password: (leave blank)
 ```
 
 Validation rejects marks outside 0–100, blank student names/subjects, invalid student IDs, and missing exam dates. The database is in-memory, so records reset when the application stops.
+
+## 📸 Project Screenshots
+
+### 1. Student Mark Management System
+![Student Mark Management System](studentmarkmanagement.png)
+
+### 2. Add Student Marks
+![Add Marks](add.png)
+
+### 3. Update Student Marks
+![Update Marks](update.png)
+
+### 4. Delete Student Marks
+![Delete Marks](delete.png)
+
+### 5. Minimum Marks
+![Minimum Marks](minmarks.png)
+
+### 6. Subject-wise Report
+![Subject Report](subj.png)
+
+### 7. Top Scorer
+![Top Scorer](topscore.png)
