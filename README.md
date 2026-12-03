@@ -41,22 +41,22 @@ Validation rejects marks outside 0–100, blank student names/subjects, invalid 
 
 
 ### 1. Student Mark Management System
-![Student Mark Management System](./studentmarkmanagement.png)
+![Student Mark Management System](./student%20management%20system/studentmarkmanagement.png)
 
 ### 2. Add Student Marks
-![Add Marks](./add.png)
+![Add Marks](./student%20management%20system/add.png)
 
 ### 3. Update Student Marks
-![Update Marks](./update.png)
+![Update Marks](./student%20management%20system/update.png)
 
 ### 4. Delete Student Marks
-![Delete Marks](./delete.png)
+![Delete Marks](./student%20management%20system/delete.png)
 
 ### 5. Minimum Marks
-![Minimum Marks](./minmarks.png)
+![Minimum Marks](./student%20management%20system/minmarks.png)
 
 ### 6. Subject-wise Report
-![Subject Report](./subj.png)
+![Subject Report](./student%20management%20system/subj.png)
 
 ### 7. Top Scorer
-![Top Scorer](./topscore.png)
+![Top Scorer](./student%20management%20system/topscore.png)
