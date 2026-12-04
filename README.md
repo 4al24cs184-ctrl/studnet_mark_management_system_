@@ -36,29 +36,25 @@ JDBC URL: `jdbc:h2:mem:marksdb` | Username: `sa` | Password: (leave blank)
 
 
 
+### 1. Add Student Marks
+![Add](./student%20management%20system/add.png)
 
+### 2. Delete Student Marks
+![Delete](./student%20management%20system/delete.png)
 
-### 1. Student Mark Management System
-![Student Mark Management System](https://raw.githubusercontent.com/4al24cs184-ctrl/studnet_mark_management_system_/main/student%20management%20system/studentmarkmanagement.png)
+### 3. Minimum Marks
+![Minimum Marks](./student%20management%20system/minmarks.png)
 
-### 2. Add Student Marks
-![Add Marks](https://raw.githubusercontent.com/4al24cs184-ctrl/studnet_mark_management_system_/main/student%20management%20system/add.png)
+### 4. Student Mark Management System
+![Main Page](./student%20management%20system/studentmarkmanagement.png)
 
-### 3. Update Student Marks
-![Update Marks](https://raw.githubusercontent.com/4al24cs184-ctrl/studnet_mark_management_system_/main/student%20management%20system/update.png)
+### 5. Subject-wise Report
+![Subject Report](./student%20management%20system/subj.png)
 
-### 4. Delete Student Marks
-![Delete Marks](https://raw.githubusercontent.com/4al24cs184-ctrl/studnet_mark_management_system_/main/student%20management%20system/delete.png)
+### 6. Top Scorer
+![Top Scorer](./student%20management%20system/topscore.png)
 
-### 5. Minimum Marks
-![Minimum Marks](https://raw.githubusercontent.com/4al24cs184-ctrl/studnet_mark_management_system_/main/student%20management%20system/minmarks.png)
-
-### 6. Subject-wise Report
-![Subject Report](https://raw.githubusercontent.com/4al24cs184-ctrl/studnet_mark_management_system_/main/student%20management%20system/subj.png)
-
-### 7. Top Scorer
-![Top Scorer](https://raw.githubusercontent.com/4al24cs184-ctrl/studnet_mark_management_system_/main/student%20management%20system/topscore.png)
-
-
+### 7. Update Student Marks
+![Update](./student%20management%20system/update.png)
 
 
