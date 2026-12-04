@@ -34,27 +34,3 @@ JDBC URL: `jdbc:h2:mem:marksdb` | Username: `sa` | Password: (leave blank)
   "examDate": "2026-12-01"
 }
 
-
-
-### 1. Add Student Marks
-![Add](./student%20management%20system/add.png)
-
-### 2. Delete Student Marks
-![Delete](./student%20management%20system/delete.png)
-
-### 3. Minimum Marks
-![Minimum Marks](./student%20management%20system/minmarks.png)
-
-### 4. Student Mark Management System
-![Main Page](./student%20management%20system/studentmarkmanagement.png)
-
-### 5. Subject-wise Report
-![Subject Report](./student%20management%20system/subj.png)
-
-### 6. Top Scorer
-![Top Scorer](./student%20management%20system/topscore.png)
-
-### 7. Update Student Marks
-![Update](./student%20management%20system/update.png)
-
-
