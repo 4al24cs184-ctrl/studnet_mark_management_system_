@@ -38,10 +38,3 @@ JDBC URL: `jdbc:h2:mem:marksdb` | Username: `sa` | Password: (leave blank)
 
 
 
-
-
-### 6. Top Scorer
-![Top Scorer](student%20management%20system/topscore.png)
-
-### 7. Update Student Marks
-![Update Student Marks](student%20management%20system/update.png)
