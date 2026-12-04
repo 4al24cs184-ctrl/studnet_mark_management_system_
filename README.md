@@ -36,5 +36,28 @@ JDBC URL: `jdbc:h2:mem:marksdb` | Username: `sa` | Password: (leave blank)
 
 
 
+## 1. Main Student Mark Management System
+<img src="./student%20management%20system/studentmarkmanagement.png" width="100%" alt="Student Mark Management System">
+
+## 2. Add Student Marks
+<img src="./student%20management%20system/add.png" width="100%" alt="Add Student Marks">
+
+## 3. Update Student Marks
+<img src="./student%20management%20system/update.png" width="100%" alt="Update Student Marks">
+
+## 4. Delete Student Marks
+<img src="./student%20management%20system/delete.png" width="100%" alt="Delete Student Marks">
+
+## 5. Minimum Marks Report
+<img src="./student%20management%20system/minmarks.png" width="100%" alt="Minimum Marks">
+
+## 6. Subject-wise Report
+<img src="./student%20management%20system/subj.png" width="100%" alt="Subject-wise Report">
+
+## 7. Top Scorer Report
+<img src="./student%20management%20system/topscore.png" width="100%" alt="Top Scorer">
+
+
+
 
 
