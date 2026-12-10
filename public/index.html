@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 
@@ -7,6 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>Student Mark Management</title>
+    <meta name="description" content="Add, update, delete and generate student mark reports.">
+    <meta property="og:title" content="Student Mark Management">
+    <meta property="og:description" content="Add, update, delete and generate student mark reports.">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
@@ -73,9 +75,18 @@
 
             <div class="col-md-3">
                 <label class="form-label">Subject</label>
-                <input id="filterSubject"
-                       class="form-control"
-                       placeholder="e.g. Java">
+                <select id="filterSubject" class="form-select">
+                    <option value="">Select Subject</option>
+                    <option value="Java">Java</option>
+                    <option value="OS">OS</option>
+                    <option value="DBMS">DBMS</option>
+                    <option value="Data Structures">Data Structures</option>
+                    <option value="Computer Networks">Computer Networks</option>
+                    <option value="Python">Python</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                    <option value="Mathematics">Mathematics</option>
+                </select>
             </div>
 
             <div class="col-md-3">
@@ -207,10 +218,20 @@
 
                         <label class="form-label">Subject</label>
 
-                        <input id="subject"
-                               type="text"
-                               class="form-control"
-                               required>
+                        <select id="subject"
+                                class="form-select"
+                                required>
+                            <option value="">Select Subject</option>
+                            <option value="Java">Java</option>
+                            <option value="OS">OS</option>
+                            <option value="DBMS">DBMS</option>
+                            <option value="Data Structures">Data Structures</option>
+                            <option value="Computer Networks">Computer Networks</option>
+                            <option value="Python">Python</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Software Engineering">Software Engineering</option>
+                            <option value="Mathematics">Mathematics</option>
+                        </select>
 
                     </div>
 
@@ -518,7 +539,7 @@ el('markForm').addEventListener('submit', async e => {
 
     if (!body.subject) {
 
-        alert('Enter Subject');
+        alert('Select Subject');
 
         return;
 
@@ -585,7 +606,17 @@ async function editMark(id) {
 
         el('studentName').value = m.studentName;
 
-        el('subject').value = m.subject;
+        const subjectSelect = el('subject');
+        const matchedOption = Array.from(subjectSelect.options).find(
+            opt => opt.value.toLowerCase() === String(m.subject).toLowerCase()
+        );
+        if (matchedOption) {
+            subjectSelect.value = matchedOption.value;
+        } else {
+            const customOption = new Option(m.subject, m.subject);
+            subjectSelect.add(customOption);
+            subjectSelect.value = m.subject;
+        }
 
         el('marks').value = m.marks;
 
@@ -656,7 +687,7 @@ async function report(type) {
         const v = el('filterSubject').value.trim();
 
         if (!v) {
-            return alert('Enter a subject');
+            return alert('Select a subject');
         }
 
         url = `${API}/reports/subject?subject=${encodeURIComponent(v)}`;
@@ -697,4 +728,3 @@ loadMarks();
 
 </body>
 </html>
-```

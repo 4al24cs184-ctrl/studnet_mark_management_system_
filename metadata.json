@@ -1,0 +1,5 @@
+{
+  "name": "Student Mark Management",
+  "description": "Add, update, delete and generate student mark reports.",
+  "requestFramePermissions": []
+}
