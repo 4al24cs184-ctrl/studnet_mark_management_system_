@@ -1,3 +1,9 @@
+## 🚀 Deployment
+
+**Live Demo:** [Student Mark Management System](https://studnetmarkmanagementsystem-production.up.railway.app/)
+
+---
+
 # Student Mark Management System
 
 A full-stack **Student Mark Management System** designed to simplify the process of recording, managing, updating, deleting, and analyzing student examination marks. The application provides an easy-to-use interface for administrators to maintain student academic records and generate reports based on examination performance.
@@ -6,11 +12,6 @@ The project combines a responsive **HTML5, Bootstrap 5, and Vanilla JavaScript f
 
 ---
 
-## 🚀 Deployment
-
-**Live Demo:** [Student Mark Management System](https://studnetmarkmanagementsystem-production.up.railway.app/)
-
----
 ## Architecture & Database Schema
 
 The backend follows a modular 4-layer architecture to maintain separation of concerns, improve code readability, and make the application easier to maintain and extend.
@@ -142,6 +143,7 @@ Bootstrap 5 is used to create a clean and responsive interface that adapts to di
 | Express.js | REST API development |
 | Database | Persistent storage of student records |
 | Git & GitHub | Version control and project hosting |
+| Railway | Application hosting and deployment |
 
 ---
 
