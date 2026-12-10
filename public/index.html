@@ -12,133 +12,66 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
-
-    <style>
-        body {
-            background: #f5f7fb;
-        }
-
-        .container {
-            max-width: 1100px;
-        }
-
-        .card {
-            border: 0;
-            box-shadow: 0 2px 12px #0000000d;
-        }
-
-        .table td {
-            vertical-align: middle;
-        }
-    </style>
+    <link href="css/style.css" rel="stylesheet">
 </head>
 
 <body>
 
-<div class="container py-4">
+<main class="container py-4">
 
-    <!-- HEADER -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-
+    <!-- HEADER & SECTION NAVIGATION -->
+    <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <h2 class="mb-1">Student Mark Management System</h2>
-            <p class="text-muted">
+            <p class="text-muted mb-0">
                 Add, update, delete and generate student mark reports.
             </p>
         </div>
 
-        <button class="btn btn-primary"
-                data-bs-toggle="modal"
-                data-bs-target="#markModal"
-                onclick="resetForm()">
-            + Add Mark
-        </button>
-
-    </div>
+        <nav class="card p-1" aria-label="Section Navigation">
+            <ul class="nav nav-pills" id="sectionNav">
+                <li class="nav-item">
+                    <button type="button" class="nav-link active" data-section="add" onclick="showSection('add')">
+                        + Add Mark
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" data-section="marks" onclick="showSection('marks')">
+                        Student Marks
+                    </button>
+                </li>
+                <li class="nav-item">
+                    <button type="button" class="nav-link" data-section="reports" onclick="showSection('reports')">
+                        Reports &amp; Filters
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
 
     <div id="alertBox"></div>
 
-    <!-- REPORTS AND FILTERS -->
-    <div class="card p-3 mb-4">
-
-        <h5>Reports & Filters</h5>
-
-        <div class="row g-2">
-
-            <div class="col-md-3">
-                <label class="form-label">Minimum Marks</label>
-                <input id="minMarks" type="number"
-                       min="0" max="100"
-                       class="form-control"
-                       placeholder="e.g. 40">
+    <!-- SECTION 1: STUDENT MARKS TABLE -->
+    <section id="sectionMarks" class="card p-3 d-none" aria-label="Student Marks Section">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="mb-0">Student Marks</h5>
+                <small id="message" class="text-muted"></small>
             </div>
-
-            <div class="col-md-3">
-                <label class="form-label">Subject</label>
-                <select id="filterSubject" class="form-select">
-                    <option value="">Select Subject</option>
-                    <option value="Java">Java</option>
-                    <option value="OS">OS</option>
-                    <option value="DBMS">DBMS</option>
-                    <option value="Data Structures">Data Structures</option>
-                    <option value="Computer Networks">Computer Networks</option>
-                    <option value="Python">Python</option>
-                    <option value="Web Development">Web Development</option>
-                    <option value="Software Engineering">Software Engineering</option>
-                    <option value="Mathematics">Mathematics</option>
-                </select>
-            </div>
-
-            <div class="col-md-3">
-                <label class="form-label">Top Scorers Limit</label>
-                <input id="limit" type="number"
-                       min="1" max="100"
-                       value="5" class="form-control">
-            </div>
-
-            <div class="col-md-3 d-flex align-items-end gap-2 flex-wrap">
-
-                <button class="btn btn-outline-primary"
-                        onclick="report('threshold')">
-                    By Marks
+            <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-secondary btn-sm" onclick="loadMarks()">
+                    Refresh
                 </button>
-
-                <button class="btn btn-outline-primary"
-                        onclick="report('subject')">
-                    By Subject
+                <button type="button" class="btn btn-primary btn-sm" onclick="showSection('add')">
+                    + Add Mark
                 </button>
-
-                <button class="btn btn-outline-primary"
-                        onclick="report('top')">
-                    Top
-                </button>
-
             </div>
-
-        </div>
-
-        <button class="btn btn-link px-0"
-                onclick="loadMarks()">
-            Show All Records
-        </button>
-
-    </div>
-
-    <!-- STUDENT MARKS TABLE -->
-    <div class="card p-3">
-
-        <div class="d-flex justify-content-between">
-            <h5>Student Marks</h5>
-            <span id="message" class="text-muted"></span>
         </div>
 
         <div class="table-responsive">
-
-            <table class="table table-striped table-hover">
-
+            <table class="table table-striped table-hover mb-0">
                 <thead>
                     <tr>
-                        <th>ID</th>
                         <th>Student ID</th>
                         <th>Name</th>
                         <th>Subject</th>
@@ -147,80 +80,215 @@
                         <th>Actions</th>
                     </tr>
                 </thead>
-
                 <tbody id="rows"></tbody>
-
             </table>
+        </div>
+    </section>
 
+    <!-- SECTION 2: ADD STUDENT MARK (SEPARATE SECTION) -->
+    <section id="sectionAdd" class="card p-4" aria-label="Add Student Mark Section">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+                <h5 class="mb-1">Add Student Mark</h5>
+                <p class="text-muted small mb-0">Create a new student examination mark record.</p>
+            </div>
+            <button type="button" class="btn btn-outline-secondary btn-sm" onclick="showSection('marks')">
+                View Student Marks
+            </button>
         </div>
 
-    </div>
+        <div id="addAlertBox"></div>
 
-</div>
+        <form id="addMarkForm" novalidate>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="addStudentName">Student Name</label>
+                    <input id="addStudentName"
+                           type="text"
+                           maxlength="100"
+                           class="form-control"
+                           placeholder="Enter student name"
+                           pattern="[A-Za-z ]+"
+                           title="Only alphabet letters and spaces are allowed"
+                           autocomplete="off"
+                           required>
+                </div>
 
-<!-- ADD / EDIT MARK MODAL -->
-<div class="modal fade" id="markModal" tabindex="-1">
+                <div class="col-md-6">
+                    <label class="form-label" for="addSubject">Subject</label>
+                    <select id="addSubject" class="form-select" required>
+                        <option value="">Select Subject</option>
+                        <option value="Java">Java</option>
+                        <option value="OS">OS</option>
+                        <option value="DBMS">DBMS</option>
+                        <option value="Data Structures">Data Structures</option>
+                        <option value="Computer Networks">Computer Networks</option>
+                        <option value="Python">Python</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Mathematics">Mathematics</option>
+                    </select>
+                </div>
 
-    <div class="modal-dialog modal-dialog-centered">
+                <div class="col-md-6">
+                    <label class="form-label" for="addMarks">Marks (0–100)</label>
+                    <input id="addMarks"
+                           type="number"
+                           min="0"
+                           max="100"
+                           class="form-control"
+                           placeholder="Enter marks (0–100)"
+                           required>
+                </div>
 
-        <div class="modal-content">
+                <div class="col-md-6">
+                    <label class="form-label" for="addExamDate">Exam Date</label>
+                    <input id="addExamDate"
+                           type="date"
+                           class="form-control"
+                           required>
+                </div>
 
-            <div class="modal-header">
+                <div class="col-12 d-flex justify-content-end gap-2 pt-2">
+                    <button type="button" class="btn btn-outline-secondary" onclick="resetAddForm()">
+                        Clear
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        Save Mark
+                    </button>
+                </div>
+            </div>
+        </form>
+    </section>
 
-                <h5 class="modal-title" id="formTitle">
-                    Add Student Mark
-                </h5>
+    <!-- SECTION 3: REPORTS AND FILTERS (SEPARATE SECTION) -->
+    <section id="sectionReports" class="d-none" aria-label="Reports and Filters Section">
+        <div class="card p-3 mb-4">
+            <h5>Reports &amp; Filters</h5>
 
-                <button type="button"
-                        class="btn-close"
-                        data-bs-dismiss="modal">
+            <div class="row g-2">
+                <div class="col-md-3">
+                    <label class="form-label" for="minMarks">Minimum Marks</label>
+                    <input id="minMarks" type="number"
+                           min="0" max="100"
+                           class="form-control"
+                           placeholder="e.g. 40">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label" for="filterSubject">Subject</label>
+                    <select id="filterSubject" class="form-select">
+                        <option value="">Select Subject</option>
+                        <option value="Java">Java</option>
+                        <option value="OS">OS</option>
+                        <option value="DBMS">DBMS</option>
+                        <option value="Data Structures">Data Structures</option>
+                        <option value="Computer Networks">Computer Networks</option>
+                        <option value="Python">Python</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Software Engineering">Software Engineering</option>
+                        <option value="Mathematics">Mathematics</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label" for="limit">Top Scorers Limit</label>
+                    <input id="limit" type="number"
+                           min="1" max="100"
+                           value="5" class="form-control">
+                </div>
+
+                <div class="col-md-3 d-flex align-items-end gap-2 flex-wrap">
+                    <button type="button" class="btn btn-outline-primary"
+                            onclick="report('threshold')">
+                        By Marks
+                    </button>
+
+                    <button type="button" class="btn btn-outline-primary"
+                            onclick="report('subject')">
+                        By Subject
+                    </button>
+
+                    <button type="button" class="btn btn-outline-primary"
+                            onclick="report('top')">
+                        Top
+                    </button>
+                </div>
+            </div>
+
+            <div class="mt-2">
+                <button type="button" class="btn btn-link px-0"
+                        onclick="loadReportAll()">
+                    Show All Records
                 </button>
+            </div>
+        </div>
 
+        <div class="card p-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+                <h5 class="mb-0">Report Results</h5>
+                <span id="reportMessage" class="text-muted"></span>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Student ID</th>
+                            <th>Name</th>
+                            <th>Subject</th>
+                            <th>Marks</th>
+                            <th>Exam Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportRows"></tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- EDIT MARK MODAL -->
+<div class="modal fade" id="markModal" tabindex="-1" aria-labelledby="formTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="formTitle">Edit Student Mark</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
             <div class="modal-body">
+                <div id="modalAlertBox"></div>
 
-                <form id="markForm">
+                <form id="markForm" novalidate>
+                    <input type="hidden" id="studentId">
 
-                    <input type="hidden" id="recordId">
-
-                    <!-- STUDENT ID -->
-                    <div class="mb-3">
-
-                        <label class="form-label">Student ID</label>
-
-                        <input id="studentId"
-                               type="number"
-                               min="1"
-                               class="form-control"
-                               required>
-
+                    <!-- READ-ONLY STUDENT ID -->
+                    <div class="mb-3" id="studentIdDisplayGroup">
+                        <label class="form-label" for="studentIdDisplay">Student ID</label>
+                        <input id="studentIdDisplay" type="text" class="form-control" readonly disabled>
                     </div>
 
                     <!-- STUDENT NAME -->
                     <div class="mb-3">
-
-                        <label class="form-label">Student Name</label>
-
+                        <label class="form-label" for="studentName">Student Name</label>
                         <input id="studentName"
                                type="text"
+                               maxlength="100"
                                class="form-control"
                                placeholder="Enter student name"
                                pattern="[A-Za-z ]+"
                                title="Only alphabet letters and spaces are allowed"
                                autocomplete="off"
                                required>
-
                     </div>
 
                     <!-- SUBJECT -->
                     <div class="mb-3">
-
-                        <label class="form-label">Subject</label>
-
-                        <select id="subject"
-                                class="form-select"
-                                required>
+                        <label class="form-label" for="subject">Subject</label>
+                        <select id="subject" class="form-select" required>
                             <option value="">Select Subject</option>
                             <option value="Java">Java</option>
                             <option value="OS">OS</option>
@@ -232,499 +300,64 @@
                             <option value="Software Engineering">Software Engineering</option>
                             <option value="Mathematics">Mathematics</option>
                         </select>
-
                     </div>
 
                     <!-- MARKS -->
                     <div class="mb-3">
-
-                        <label class="form-label">Marks (0–100)</label>
-
+                        <label class="form-label" for="marks">Marks (0–100)</label>
                         <input id="marks"
                                type="number"
                                min="0"
                                max="100"
                                class="form-control"
                                required>
-
                     </div>
 
                     <!-- EXAM DATE -->
                     <div class="mb-3">
-
-                        <label class="form-label">Exam Date</label>
-
+                        <label class="form-label" for="examDate">Exam Date</label>
                         <input id="examDate"
                                type="date"
                                class="form-control"
                                required>
-
                     </div>
 
                     <div class="text-end">
-
-                        <button type="button"
-                                class="btn btn-secondary"
-                                data-bs-dismiss="modal">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
                             Cancel
                         </button>
-
-                        <button type="submit"
-                                class="btn btn-primary">
-                            Save
+                        <button type="submit" class="btn btn-primary">
+                            Update
                         </button>
-
                     </div>
-
                 </form>
-
             </div>
-
         </div>
-
     </div>
+</div>
 
+<!-- DELETE CONFIRMATION MODAL -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalTitle">Confirm Delete</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Delete mark record <strong id="deleteStudentIdText"></strong>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger btn-sm" id="confirmDeleteBtn">Delete</button>
+            </div>
+        </div>
+    </div>
 </div>
 
 <!-- BOOTSTRAP JAVASCRIPT -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-
-const API = '/api/v1/marks';
-
-const el = id => document.getElementById(id);
-
-
-// STUDENT NAME VALIDATION
-const nameInput = el('studentName');
-
-// Block invalid keyboard characters
-nameInput.addEventListener('keydown', function(e) {
-
-    // Allow control keys and keyboard shortcuts
-    if (
-        e.ctrlKey ||
-        e.metaKey ||
-        e.altKey ||
-        e.key.length !== 1
-    ) {
-        return;
-    }
-
-    // Allow only English letters and spaces
-    if (!/^[A-Za-z ]$/.test(e.key)) {
-        e.preventDefault();
-    }
-
-});
-
-// Block invalid pasted text
-nameInput.addEventListener('paste', function(e) {
-
-    const pastedText = e.clipboardData.getData('text');
-
-    if (!/^[A-Za-z ]+$/.test(pastedText)) {
-        e.preventDefault();
-        alert('Only alphabet letters and spaces are allowed!');
-    }
-
-});
-
-// Block invalid text insertion from other input methods
-nameInput.addEventListener('beforeinput', function(e) {
-
-    if (
-        e.inputType.startsWith('insert') &&
-        e.data !== null &&
-        !/^[A-Za-z ]+$/.test(e.data)
-    ) {
-        e.preventDefault();
-    }
-
-});
-
-
-// API REQUEST
-async function request(url, options = {}) {
-
-    const response = await fetch(url, {
-
-        headers: {
-            'Content-Type': 'application/json'
-        },
-
-        ...options
-
-    });
-
-    const data = await response.json().catch(() => null);
-
-    if (!response.ok) {
-
-        throw new Error(
-            data?.message || data?.error || 'Request failed'
-        );
-
-    }
-
-    return data;
-
-}
-
-
-// MESSAGE
-function showMessage(msg, type = 'info') {
-
-    el('message').textContent = msg;
-
-    el('alertBox').innerHTML =
-        `<div class="alert alert-${type}">${escapeHtml(msg)}</div>`;
-
-}
-
-
-// CLEAR FORM
-function resetForm() {
-
-    el('markForm').reset();
-
-    el('recordId').value = '';
-
-    el('formTitle').textContent = 'Add Student Mark';
-
-}
-
-
-// HTML ESCAPE
-function escapeHtml(s) {
-
-    return String(s).replace(/[&<>"']/g, c => ({
-
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-
-    }[c]));
-
-}
-
-
-// DISPLAY RECORDS
-function render(data) {
-
-    el('rows').innerHTML = data.map(m => `
-
-        <tr>
-
-            <td>${m.id}</td>
-
-            <td>${m.studentId}</td>
-
-            <td>${escapeHtml(m.studentName)}</td>
-
-            <td>${escapeHtml(m.subject)}</td>
-
-            <td>
-
-                <strong>${m.marks}</strong>
-
-                ${
-                    m.marks >= 75
-                    ? '<span class="badge bg-success">Distinction</span>'
-                    : m.marks >= 40
-                    ? '<span class="badge bg-primary">Pass</span>'
-                    : '<span class="badge bg-danger">Fail</span>'
-                }
-
-            </td>
-
-            <td>${m.examDate}</td>
-
-            <td>
-
-                <button class="btn btn-sm btn-warning"
-                        onclick="editMark(${m.id})">
-                    Edit
-                </button>
-
-                <button class="btn btn-sm btn-danger"
-                        onclick="deleteMark(${m.id})">
-                    Delete
-                </button>
-
-            </td>
-
-        </tr>
-
-    `).join('');
-
-    if (!data.length) {
-
-        el('rows').innerHTML = `
-            <tr>
-                <td colspan="7"
-                    class="text-center text-muted">
-                    No records found
-                </td>
-            </tr>
-        `;
-
-    }
-
-}
-
-
-// LOAD ALL MARKS
-async function loadMarks() {
-
-    try {
-
-        render(await request(API));
-
-        showMessage('All records loaded', 'success');
-
-    } catch (e) {
-
-        showMessage(e.message, 'danger');
-
-    }
-
-}
-
-
-// SAVE / UPDATE MARK
-el('markForm').addEventListener('submit', async e => {
-
-    e.preventDefault();
-
-    const id = el('recordId').value;
-
-    const studentName = el('studentName').value.trim();
-
-    // Final student name validation
-    if (!/^[A-Za-z ]+$/.test(studentName)) {
-
-        alert('Student name must contain only alphabet letters and spaces');
-
-        el('studentName').focus();
-
-        return;
-
-    }
-
-    const body = {
-
-        studentId: Number(el('studentId').value),
-
-        studentName: studentName,
-
-        subject: el('subject').value.trim(),
-
-        marks: Number(el('marks').value),
-
-        examDate: el('examDate').value
-
-    };
-
-    if (!Number.isInteger(body.studentId) || body.studentId <= 0) {
-
-        alert('Enter a valid Student ID');
-
-        return;
-
-    }
-
-    if (!body.subject) {
-
-        alert('Select Subject');
-
-        return;
-
-    }
-
-    if (!Number.isInteger(body.marks) ||
-        body.marks < 0 || body.marks > 100) {
-
-        alert('Marks must be between 0 and 100');
-
-        return;
-
-    }
-
-    if (!body.examDate) {
-
-        alert('Select Exam Date');
-
-        return;
-
-    }
-
-    try {
-
-        await request(
-            id ? `${API}/${id}` : API,
-            {
-                method: id ? 'PUT' : 'POST',
-                body: JSON.stringify(body)
-            }
-        );
-
-        bootstrap.Modal.getOrCreateInstance(
-            el('markModal')
-        ).hide();
-
-        resetForm();
-
-        await loadMarks();
-
-        showMessage('Saved successfully', 'success');
-
-    } catch (err) {
-
-        showMessage(err.message, 'danger');
-
-        alert(err.message);
-
-    }
-
-});
-
-
-// EDIT MARK
-async function editMark(id) {
-
-    try {
-
-        const m = await request(`${API}/${id}`);
-
-        el('recordId').value = m.id;
-
-        el('studentId').value = m.studentId;
-
-        el('studentName').value = m.studentName;
-
-        const subjectSelect = el('subject');
-        const matchedOption = Array.from(subjectSelect.options).find(
-            opt => opt.value.toLowerCase() === String(m.subject).toLowerCase()
-        );
-        if (matchedOption) {
-            subjectSelect.value = matchedOption.value;
-        } else {
-            const customOption = new Option(m.subject, m.subject);
-            subjectSelect.add(customOption);
-            subjectSelect.value = m.subject;
-        }
-
-        el('marks').value = m.marks;
-
-        el('examDate').value = m.examDate;
-
-        el('formTitle').textContent = 'Edit Student Mark';
-
-        bootstrap.Modal.getOrCreateInstance(
-            el('markModal')
-        ).show();
-
-    } catch (e) {
-
-        alert(e.message);
-
-    }
-
-}
-
-
-// DELETE MARK
-async function deleteMark(id) {
-
-    if (!confirm('Delete this mark record?')) return;
-
-    try {
-
-        await request(`${API}/${id}`, {
-            method: 'DELETE'
-        });
-
-        await loadMarks();
-
-        showMessage('Deleted successfully', 'success');
-
-    } catch (e) {
-
-        alert(e.message);
-
-    }
-
-}
-
-
-// REPORTS
-async function report(type) {
-
-    let url = '';
-
-    if (type === 'threshold') {
-
-        const v = el('minMarks').value;
-
-        if (v === '') {
-            return alert('Enter minimum marks');
-        }
-
-        if (Number(v) < 0 || Number(v) > 100) {
-            return alert('Enter marks between 0 and 100');
-        }
-
-        url = `${API}/reports/threshold?minMarks=${encodeURIComponent(v)}`;
-
-    }
-
-    if (type === 'subject') {
-
-        const v = el('filterSubject').value.trim();
-
-        if (!v) {
-            return alert('Select a subject');
-        }
-
-        url = `${API}/reports/subject?subject=${encodeURIComponent(v)}`;
-
-    }
-
-    if (type === 'top') {
-
-        const v = el('limit').value || 5;
-
-        if (Number(v) < 1 || Number(v) > 100) {
-            return alert('Enter a limit between 1 and 100');
-        }
-
-        url = `${API}/reports/top?limit=${encodeURIComponent(v)}`;
-
-    }
-
-    try {
-
-        render(await request(url));
-
-        showMessage('Report results loaded', 'success');
-
-    } catch (e) {
-
-        alert(e.message);
-
-    }
-
-}
-
-
-// INITIAL LOAD
-loadMarks();
-
-</script>
+<script src="js/app.js"></script>
 
 </body>
 </html>
